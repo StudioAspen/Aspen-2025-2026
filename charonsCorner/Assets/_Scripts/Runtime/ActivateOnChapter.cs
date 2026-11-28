@@ -8,7 +8,14 @@ namespace CharonsCorner.Runtime
     /// </summary>
     public class ActivateOnChapter : MonoBehaviour
     {
-        public enum MementoCondition { None, ActivateIfSeen, DeactivateIfSeen }
+        public enum MementoCondition
+        {
+            None,
+            ActivateIfSeen,
+            DeactivateIfSeen,
+            ActivateIfSecondSeen,
+            DeactivateIfSecondSeen
+        }
 
         [Header("Chapter Range")]
         [Tooltip("Inclusive minimum chapter index.")]
@@ -28,20 +35,47 @@ namespace CharonsCorner.Runtime
 
         private void UpdateActiveState()
         {
-            bool hasSeenMemento = FlagManager.Get(ProgressFlag.SeenMementoCutscene) == 1;
-
-            if (hasSeenMemento && _mementoCondition != MementoCondition.None)
+            if (_mementoCondition != MementoCondition.None)
             {
-                if (_mementoCondition == MementoCondition.ActivateIfSeen)
+                bool conditionMet = false;
+
+                switch (_mementoCondition)
                 {
-                    gameObject.SetActive(true);
-                    return;
-                }
-                
-                if (_mementoCondition == MementoCondition.DeactivateIfSeen)
-                {
-                    gameObject.SetActive(false);
-                    return;
+                    case MementoCondition.ActivateIfSeen:
+                        conditionMet = FlagManager.Get(ProgressFlag.SeenMementoCutscene) == 1;
+                        if (conditionMet)
+                        {
+                            gameObject.SetActive(true);
+                            return;
+                        }
+                        break;
+
+                    case MementoCondition.DeactivateIfSeen:
+                        conditionMet = FlagManager.Get(ProgressFlag.SeenMementoCutscene) == 1;
+                        if (conditionMet)
+                        {
+                            gameObject.SetActive(false);
+                            return;
+                        }
+                        break;
+
+                    case MementoCondition.ActivateIfSecondSeen:
+                        conditionMet = FlagManager.Get(ProgressFlag.SecondMementoCutscene) == 1;
+                        if (conditionMet)
+                        {
+                            gameObject.SetActive(true);
+                            return;
+                        }
+                        break;
+
+                    case MementoCondition.DeactivateIfSecondSeen:
+                        conditionMet = FlagManager.Get(ProgressFlag.SecondMementoCutscene) == 1;
+                        if (conditionMet)
+                        {
+                            gameObject.SetActive(false);
+                            return;
+                        }
+                        break;
                 }
             }
 

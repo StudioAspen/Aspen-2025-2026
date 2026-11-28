@@ -26,6 +26,11 @@ namespace CharonsCorner.Runtime
         [SerializeField] private string _mementoTriggerEventName = "TriggerMementoCutscene";
         [SerializeField] private MMF_Player _mementoCutscene;
 
+        [Header("Second Memento Cutscene Settings")]
+        [SerializeField] private bool _playSecondMementoCutsceneAfterExitingThisDialogue = false;
+        [SerializeField] private string _secondMementoTriggerEventName = "TriggerSecondMementoCutscene";
+        [SerializeField] private MMF_Player _secondMementoCutscene;
+
         public void SetOverriddenDialogue(ChapterDialogueEntry entry)
         {
             if (!_overrideSaveData)
@@ -407,12 +412,25 @@ namespace CharonsCorner.Runtime
             FlagManager.Set(ProgressFlag.SRankCount, 0);
         }
 
+        public void ExitDialogueAndGoToGameplay()
+        {
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.ChangeGameState(GameState.Gameplay);
+            }
+        }
+
         public void OnMMEvent(MMGameEvent gameEvent)
         {
             if (gameEvent.EventName == _mementoTriggerEventName)
             {
                 if (_showDebug) Debug.Log($"[DialogueBacklog] Received trigger event: {_mementoTriggerEventName}. Setting _playMementoCutsceneAfterExitingThisDialogue to true.");
                 _playMementoCutsceneAfterExitingThisDialogue = true;
+            }
+            else if (gameEvent.EventName == _secondMementoTriggerEventName)
+            {
+                if (_showDebug) Debug.Log($"[DialogueBacklog] Received trigger event: {_secondMementoTriggerEventName}. Setting _playSecondMementoCutsceneAfterExitingThisDialogue to true.");
+                _playSecondMementoCutsceneAfterExitingThisDialogue = true;
             }
             else if (gameEvent.EventName == "OnDialogueEnd")
             {
@@ -430,10 +448,40 @@ namespace CharonsCorner.Runtime
                     {
                         _mementoCutscene.PlayFeedbacks();
                         FlagManager.Set(ProgressFlag.SeenMementoCutscene, 1);
+                        
+                        if (TryGetComponent<BoxCollider>(out var collider))
+                        {
+                            collider.enabled = false;
+                        }
                     }
                     else
                     {
                         Debug.LogWarning("[DialogueBacklog] _mementoCutscene is null, but was supposed to play.");
+                    }
+                }
+                else if (_playSecondMementoCutsceneAfterExitingThisDialogue)
+                {
+                    if (_showDebug) Debug.Log("[DialogueBacklog] Dialogue ended and second memento cutscene is pending. Playing cutscene and changing state.");
+                    _playSecondMementoCutsceneAfterExitingThisDialogue = false;
+
+                    if (GameManager.Instance != null)
+                    {
+                        GameManager.Instance.ChangeGameState(GameState.Cutscene);
+                    }
+
+                    if (_secondMementoCutscene != null)
+                    {
+                        _secondMementoCutscene.PlayFeedbacks();
+                        FlagManager.Set(ProgressFlag.SecondMementoCutscene, 1);
+
+                        if (TryGetComponent<BoxCollider>(out var collider))
+                        {
+                            collider.enabled = false;
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogWarning("[DialogueBacklog] _secondMementoCutscene is null, but was supposed to play.");
                     }
                 }
             }

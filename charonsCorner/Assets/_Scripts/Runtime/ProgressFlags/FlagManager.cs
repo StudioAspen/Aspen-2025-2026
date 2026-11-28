@@ -16,7 +16,8 @@ namespace CharonsCorner.Runtime
         SeenAlternativeEndScene,
         SeenAllDialogueForThisChapter,
         SeenAllMementoDialogueForThisChapter,
-        SeenMementoCutscene
+        SeenMementoCutscene,
+        SecondMementoCutscene
     }
 
     /// <summary>
