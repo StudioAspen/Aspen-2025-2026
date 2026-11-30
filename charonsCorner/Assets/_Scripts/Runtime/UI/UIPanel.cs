@@ -23,7 +23,7 @@ namespace CharonsCorner.Runtime
         /// Whether this panel will block inputs on the previous screen. Doesn't replace the previous panel.
         /// Think of popup UI.
         /// </summary>
-        [field: SerializeField] public bool IsAdditive { get; private set; } = false;
+        [field: SerializeField] public bool IsAdditive { get; set; } = false;
         [field: SerializeField] public bool EnablePlayerActions { get; private set; } = false;
 
         [SerializeField] private float _fadeDuration = 1f;
@@ -305,6 +305,7 @@ namespace CharonsCorner.Runtime
 
             DOTween.Kill(Group);
             Group.interactable = false;
+            Group.blocksRaycasts = false; // Immediately stop raycasts to prevent input during transition
             
             if (_closeAudio != null)
             {
@@ -331,13 +332,10 @@ namespace CharonsCorner.Runtime
 
             if (_useFadeTransition)
             {
-                Group.blocksRaycasts = false;
-
                 await Group.DOFade(0f, _fadeDuration).SetUpdate(true).ToUniTask(cancellationToken: token);
                 
                 if (token.IsCancellationRequested) return;
 
-                Group.blocksRaycasts = true;
                 gameObject.SetActive(false);
             }
             else
@@ -388,6 +386,7 @@ namespace CharonsCorner.Runtime
             {
                 UIPanel target = PreviousPanel;
                 PreviousPanel = null;
+                IsAdditive = false; // Reset additive state when going back
                 await Unfocus();
                 target.Focus();
             }

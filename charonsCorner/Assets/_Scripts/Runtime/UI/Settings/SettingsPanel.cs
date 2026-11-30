@@ -84,6 +84,12 @@ namespace CharonsCorner.Runtime
 
         private void InputManager_Unpause()
         {
+            if (IsAdditive) 
+            {
+                // If additive, let the underlying PausePanel handle the GameState transition
+                // and the overall closing logic.
+                return;
+            }
             CloseUI();
         }
 
@@ -174,6 +180,7 @@ namespace CharonsCorner.Runtime
 
         public void CloseUI()
         {
+            IsAdditive = false; // Reset additive state when closing
             BackOrClose();
         }
 

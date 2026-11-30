@@ -1,4 +1,5 @@
 using UnityEngine;
+using MoreMountains.Feedbacks;
 
 namespace CharonsCorner.Runtime
 {
@@ -12,16 +13,44 @@ namespace CharonsCorner.Runtime
         [Tooltip("Speed of object")]
         [SerializeField] float ObjectSpeed = 25f;
 
+        [SerializeField] MMF_Player EndOfMovementFeedback;
+
         void OnTriggerEnter(Collider other)
         {
             if (other.CompareTag("Player"))
             {
                 //TargetObject[i].transform.position = Vector3.MoveTowards(transform.position, new Vector3(TargetObject[i].transform.position.x, Target_Y_Value, TargetObject[i].transform.position.z), Speed * Time.deltaTime);
-                TargetObject.GetComponent<TrackTarget_E>().enabled = true;
+                TrackTarget_E trackTarget = TargetObject.GetComponent<TrackTarget_E>();
+                trackTarget.enabled = true;
                 //Give script the target position to move towards (the player)
-                TargetObject.GetComponent<TrackTarget_E>().TargetObject = TargetPosition;
+                trackTarget.TargetObject = TargetPosition;
                 //Set speed of object
-                TargetObject.GetComponent<TrackTarget_E>().Speed = ObjectSpeed;
+                trackTarget.Speed = ObjectSpeed;
+
+                trackTarget.OnTargetReached -= HandleTargetReached;
+                trackTarget.OnTargetReached += HandleTargetReached;
+            }
+        }
+
+        private void HandleTargetReached()
+        {
+            if (EndOfMovementFeedback != null)
+            {
+                EndOfMovementFeedback.PlayFeedbacks();
+            }
+
+            TargetObject.GetComponent<TrackTarget_E>().OnTargetReached -= HandleTargetReached;
+        }
+
+        private void OnDestroy()
+        {
+            if (TargetObject != null)
+            {
+                TrackTarget_E trackTarget = TargetObject.GetComponent<TrackTarget_E>();
+                if (trackTarget != null)
+                {
+                    trackTarget.OnTargetReached -= HandleTargetReached;
+                }
             }
         }
     }

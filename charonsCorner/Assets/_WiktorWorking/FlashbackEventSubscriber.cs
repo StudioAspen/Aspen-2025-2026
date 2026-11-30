@@ -137,7 +137,7 @@ public class FlashbackEventSubscriber : MonoBehaviour
                 SwitchToLevel(level6);
                 break;
             case "GoToLevel7":
-                SwitchToLevel(level6);
+                SwitchToLevel(level7);
                 break;
             case "GoToHubScene":
                 SwitchToLevel(hubScene);

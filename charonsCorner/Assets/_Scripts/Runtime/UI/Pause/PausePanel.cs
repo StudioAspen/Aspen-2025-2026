@@ -120,6 +120,12 @@ namespace CharonsCorner.Runtime
             {
                 _openPlayer.Events.OnComplete.RemoveListener(OnOpenAnimationComplete);
             }
+
+            // Ensure we are focused in the UIPanel system if we were additive-hidden
+            if (UIPanel.ActivePanel != this)
+            {
+                UIPanel.Focus(this);
+            }
         }
 
         /// <summary>
@@ -153,7 +159,13 @@ namespace CharonsCorner.Runtime
         }
 
         // Called by button UI event
-        public void ShowSettingsPanel() => SettingsCanvas.ShowSettings();
+        public void ShowSettingsPanel()
+        {
+            var settingsPanel = SettingsCanvas.Instance.Panel;
+            settingsPanel.IsAdditive = true;
+            settingsPanel.SetPreviousPanel(this); // Ensure settings knows to come back to pause
+            UIPanel.Focus(settingsPanel);
+        }
 
         // Called by button UI event
         public void GoBackToMenu()
@@ -238,7 +250,17 @@ namespace CharonsCorner.Runtime
         /// <summary>
         /// Handles the unpause input action by closing the pause UI.
         /// </summary>
-        private void InputManager_Unpause() => CloseUI();
+        private void InputManager_Unpause()
+        {
+            // If the settings panel is open additively, close it too
+            var settingsPanel = SettingsCanvas.Instance.Panel;
+            if (settingsPanel.gameObject.activeInHierarchy && settingsPanel.IsAdditive)
+            {
+                settingsPanel.CloseUI();
+            }
+
+            CloseUI();
+        }
 
         /// <summary>
         /// Sets the interactable state of all configured pause panel buttons.

@@ -30,6 +30,14 @@ namespace CharonsCorner.Runtime
         [Tooltip("Speed of Spawned Object")]
         [SerializeField] float ObjectSpeed = 25f;
 
+        [Header("Scaling Effect Settings")]
+        [Tooltip("If true, will use scaling effect on spawn and despawn")]
+        [SerializeField] bool UseScalingEffect = true;
+        [Tooltip("How long it takes for the object to scale up to base scale")]
+        [SerializeField] float SpawnScaleDuration = 0.5f;
+        [Tooltip("How long it takes for the object to scale down to 0 before disappearing")]
+        [SerializeField] float DespawnScaleDuration = 0.5f;
+
         Transform spawnDest;
         float timebeforeSpawn;
         float spawnDuration;
@@ -92,8 +100,16 @@ namespace CharonsCorner.Runtime
                     obj.GetComponent<TrackTarget_E>().TargetObject = TargetPosition.transform;
                     //Set speed of object
                     obj.GetComponent<TrackTarget_E>().Speed = ObjectSpeed;
-                    
-                    if (HasLifeTime) Destroy(obj, ObjectLifeTime);
+
+                    if (UseScalingEffect)
+                    {
+                        ObjectScaleEffect_E scaleEffect = obj.AddComponent<ObjectScaleEffect_E>();
+                        scaleEffect.Initialize(SpawnScaleDuration, DespawnScaleDuration, ObjectLifeTime);
+                    }
+                    else
+                    {
+                        if (HasLifeTime) Destroy(obj, ObjectLifeTime);
+                    }
                 }
 
                 spawnInterval = Random.Range(minSpawnInterval, maxSpawnInterval);

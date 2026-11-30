@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 2100000, guid: 7bf885e4406f04f4c8ea900d8077acb1, type: 2}
+  m_SkyboxMaterial: {fileID: 2100000, guid: ae0f694050fa35347856100907203f9d, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -31813,6 +31813,7 @@ GameObject:
   m_Component:
   - component: {fileID: 955208109}
   - component: {fileID: 955208110}
+  - component: {fileID: 955208111}
   m_Layer: 0
   m_Name: BookRigged
   m_TagString: Untagged
@@ -31922,6 +31923,26 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   StartShakingButton: 0
+--- !u!114 &955208111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 955208108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f60607a28e541caab60049d55eab602, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CharonsCorner.Runtime::CharonsCorner.Runtime.GlowController
+  _parentObject: {fileID: 955208108}
+  _turnOnEventName: CharonFlickerOn
+  _flickerOffEventName: 
+  _darkenOnAwake: 1
+  _flickerOn: 1
+  _flickerSettings: {fileID: 11400000, guid: c7802328a1383b242a10c19911b7ac8f, type: 2}
+  _editShadowColorAsWell: 0
+  _targetShadowColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &960016018
 GameObject:
   m_ObjectHideFlags: 0
@@ -61643,6 +61664,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2142314832}
+  - component: {fileID: 2142314833}
   m_Layer: 0
   m_Name: bookRIGGED
   m_TagString: Untagged
@@ -61668,6 +61690,26 @@ Transform:
   - {fileID: 744278145}
   m_Father: {fileID: 968004847}
   m_LocalEulerAnglesHint: {x: -34.027, y: 0, z: 0}
+--- !u!114 &2142314833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142314831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f60607a28e541caab60049d55eab602, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CharonsCorner.Runtime::CharonsCorner.Runtime.GlowController
+  _parentObject: {fileID: 2142314831}
+  _turnOnEventName: CharonFlickerOn
+  _flickerOffEventName: 
+  _darkenOnAwake: 1
+  _flickerOn: 1
+  _flickerSettings: {fileID: 11400000, guid: c7802328a1383b242a10c19911b7ac8f, type: 2}
+  _editShadowColorAsWell: 0
+  _targetShadowColor: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &2142773085
 GameObject:
   m_ObjectHideFlags: 0
@@ -64197,6 +64239,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 378204207}
     m_Modifications:
     - target: {fileID: 67755824260414207, guid: b9ad386496e658946b9eec54a042476c, type: 3}
+      propertyPath: <SRankDialogues>k__BackingField.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 67755824260414207, guid: b9ad386496e658946b9eec54a042476c, type: 3}
+      propertyPath: <ChapterDialogues>k__BackingField.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 67755824260414207, guid: b9ad386496e658946b9eec54a042476c, type: 3}
+      propertyPath: <SRankDialogues>k__BackingField.Array.data[6].ChapterIndex
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 67755824260414207, guid: b9ad386496e658946b9eec54a042476c, type: 3}
       propertyPath: <ChapterDialogues>k__BackingField.Array.data[0].ChapterIndex
       value: 1
       objectReference: {fileID: 0}
@@ -64224,6 +64278,18 @@ PrefabInstance:
       propertyPath: <ChapterDialogues>k__BackingField.Array.data[6].ChapterIndex
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: 67755824260414207, guid: b9ad386496e658946b9eec54a042476c, type: 3}
+      propertyPath: <ChapterDialogues>k__BackingField.Array.data[7].ChapterIndex
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 67755824260414207, guid: b9ad386496e658946b9eec54a042476c, type: 3}
+      propertyPath: <ChapterDialogues>k__BackingField.Array.data[7].DialogueOpener
+      value: 
+      objectReference: {fileID: 11400000, guid: 89ce5f5b7d0e46a4c8751c0dcd9299af, type: 2}
+    - target: {fileID: 67755824260414207, guid: b9ad386496e658946b9eec54a042476c, type: 3}
+      propertyPath: <SRankDialogues>k__BackingField.Array.data[6].DialogueSequence
+      value: 
+      objectReference: {fileID: 11400000, guid: 071cbe1a5d6c0074d8a80ed32ccad6c6, type: 2}
     - target: {fileID: 982842141562552837, guid: b9ad386496e658946b9eec54a042476c, type: 3}
       propertyPath: lookAtMementoCam
       value: 
